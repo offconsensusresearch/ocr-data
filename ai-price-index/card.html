@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>OCR AI Price Index share card</title>
+<style>
+/* 1080x1350 social card: open card.html (or card.html?w=1200&h=675) and screenshot */
+html,body{margin:0;background:#020E26}
+#c{width:1080px;height:1350px;position:relative;overflow:hidden;color:#E9EDF5;font-family:Inter,'Segoe UI',system-ui,Arial,sans-serif;
+ background:radial-gradient(circle at 80% 15%,rgba(214,166,75,.18),transparent 45%),linear-gradient(160deg,#020E26 0%,#0A1C42 100%)}
+.pad{position:absolute;inset:80px}
+.logo{display:flex;align-items:center;gap:16px}.logo img{height:64px}.logo b{font-family:Lora,Georgia,'Times New Roman',serif;font-size:28px}
+.k{margin-top:90px;color:#D6A64B;letter-spacing:8px;font-weight:700;font-size:26px}
+h1{font-family:Lora,Georgia,'Times New Roman',serif;font-size:72px;line-height:1.1;margin:18px 0 0}
+.v{font-family:Lora,Georgia,'Times New Roman',serif;font-size:190px;font-weight:700;margin-top:40px;line-height:1}
+.u{font-size:30px;color:#93A1BC;margin-top:10px}
+.c{font-size:46px;font-weight:700;margin-top:26px}.up{color:#E07A6B}.down{color:#6FBF8E}
+svg{position:absolute;left:80px;right:80px;bottom:250px;width:920px;height:200px}
+.f{position:absolute;left:80px;right:80px;bottom:80px;font-size:22px;color:#93A1BC;line-height:1.5}
+.f b{color:#E8C27A}
+</style></head><body>
+<div id="c"><div class="pad">
+<div class="logo"><img src="https://offconsensusresearch.github.io/logo/Off-Consensus-Research.svg" alt=""><b>Off Consensus Research</b></div>
+<div class="k">OCR AI PRICE INDEX</div>
+<h1>What leading AI models cost to use</h1>
+<div class="v" id="v">–</div>
+<div class="u" id="u">USD per 1M tokens (blended)</div>
+<div class="c" id="ch"></div>
+</div>
+<svg id="sp" viewBox="0 0 920 200" preserveAspectRatio="none"></svg>
+<div class="f"><b>data.offconsensusresearch.com/ai-price-index</b><br>Official list prices, compiled weekly · CC BY 4.0 · Information only, not investment advice.</div>
+</div>
+<script>
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ const W=d.weeks,L=W[W.length-1],P=W.length>1?W[W.length-2]:null;
+ const gm=a=>Math.exp(a.reduce((s,m)=>s+Math.log(m.blended),0)/a.length);
+ document.getElementById('v').textContent='$'+L.index.toFixed(2);
+ document.getElementById('u').textContent='USD per 1M tokens (blended) · week of '+L.date+(d.demo?' · DEMO DATA':'');
+ if(P){const pm={};P.models.forEach(m=>pm[m.provider+'|'+m.model]=m);const b=L.models.filter(m=>pm[m.provider+'|'+m.model]);
+  if(b.length){const c=(gm(b)/gm(b.map(m=>pm[m.provider+'|'+m.model]))-1)*100,e=document.getElementById('ch');
+   e.textContent=(c>0?'+':c<0?'−':'±')+Math.abs(c).toFixed(1)+'% week on week';e.className='c '+(c>0?'up':c<0?'down':'');}}
+ const v=W.slice(-26).map(x=>x.index),mn=Math.min(...v)*0.97,mx=Math.max(...v)*1.03,r=(mx-mn)||1;
+ const pts=v.map((y,i)=>((v.length===1?460:i*920/(v.length-1)).toFixed(1))+','+(190-(y-mn)/r*180).toFixed(1));
+ document.getElementById('sp').innerHTML=`<polyline points="${pts.join(' ')}" fill="none" stroke="#D6A64B" stroke-width="6" stroke-linejoin="round"/>`;
+});
+</script></body></html>

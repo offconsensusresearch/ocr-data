@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCR AI Price Index · Off Consensus Research</title>
+<meta name="description" content="The OCR AI Price Index tracks what it costs to use leading AI models: official list prices per million tokens, updated weekly. Free to reuse under CC BY 4.0.">
+<meta property="og:title" content="OCR AI Price Index">
+<meta property="og:description" content="What leading AI models cost to use, updated weekly. Free to reuse with attribution (CC BY 4.0).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://data.offconsensusresearch.com/ai-price-index/">
+<link rel="canonical" href="https://data.offconsensusresearch.com/ai-price-index/">
+<style>
+:root{--navy:#020E26;--navy2:#0A1C42;--card:#0F2550;--gold:#D6A64B;--gold2:#E8C27A;--text:#E9EDF5;--muted:#93A1BC;--line:rgba(214,166,75,.22);--up:#E07A6B;--down:#6FBF8E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--navy);color:var(--text);font-family:Inter,'Segoe UI',system-ui,-apple-system,Arial,sans-serif;line-height:1.55}
+a{color:var(--gold2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.brand img{height:40px;max-width:64px;object-fit:contain;overflow:hidden}
+.brand b{font-family:Lora,Georgia,'Times New Roman',serif;font-size:18px;letter-spacing:.3px}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
+nav a:hover{color:var(--gold2)}
+.demo{background:#5a1f1a;color:#ffd9d2;text-align:center;padding:8px;font-size:14px;display:none}
+.hero{padding:44px 0 18px}
+.kicker{color:var(--gold);letter-spacing:5px;font-size:13px;font-weight:700;text-transform:uppercase}
+h1{font-family:Lora,Georgia,'Times New Roman',serif;font-size:44px;margin:10px 0 8px;line-height:1.15}
+h2{font-family:Lora,Georgia,'Times New Roman',serif;font-size:26px;margin:46px 0 12px}
+.lead{color:var(--muted);font-size:18px;max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:28px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat .l{color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.stat .v{font-size:34px;font-weight:700;margin-top:6px}
+.stat .s{font-size:13px;color:var(--muted)}
+.up{color:var(--up)}.down{color:var(--down)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+#chart{width:100%;height:auto;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.07)}
+th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tier{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;border:1px solid var(--line);color:var(--gold2)}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){h1{font-size:32px}.grid2{grid-template-columns:1fr}nav{display:none}}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+pre{background:#071633;border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-all}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;margin:6px 8px 6px 0}
+.btn.alt{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.cta{background:linear-gradient(135deg,var(--navy2),#13306a);border:1px solid var(--line);border-radius:18px;padding:26px;margin:46px 0}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0 40px;color:var(--muted);font-size:13px}
+.small{font-size:13px;color:var(--muted)}
+ul{padding-left:20px}
+</style>
+</head>
+<body>
+<div class="demo" id="demo">Preview with demonstration data. The first official edition is published after the first weekly update.</div>
+<header><div class="wrap top">
+  <a class="brand" href="https://offconsensusresearch.com"><img src="https://offconsensusresearch.github.io/logo/Off-Consensus-Research.svg" alt="Off Consensus Research logo"><b>Off Consensus Research</b></a>
+  <nav><a href="/">All data</a><a href="#index">Index</a><a href="#models">Models</a><a href="#method">Methodology</a><a href="#use">Use the data</a><a href="https://offconsensusresearch.com/pages/newsletter-and-research">Newsletter</a></nav>
+</div></header>
+
+<main class="wrap">
+<section class="hero" id="index">
+  <div class="kicker">OCR AI Price Index</div>
+  <h1>What leading AI models cost to use</h1>
+  <p class="lead">One number for the price of AI: official list prices per million tokens for a basket of leading models, combined into a weekly index. Free to reuse with attribution.</p>
+  <div class="stats">
+    <div class="stat"><div class="l">Index · USD per 1M tokens</div><div class="v" id="sIndex">–</div><div class="s" id="sDate">–</div></div>
+    <div class="stat"><div class="l">Week on week</div><div class="v" id="sWow">–</div><div class="s">same models, list prices</div></div>
+    <div class="stat"><div class="l">Since first edition</div><div class="v" id="sAll">–</div><div class="s" id="sFirst">–</div></div>
+    <div class="stat"><div class="l">Models · providers</div><div class="v" id="sCount">–</div><div class="s">in this week's basket</div></div>
+  </div>
+  <div class="panel"><svg id="chart" viewBox="0 0 1000 380" role="img" aria-label="OCR AI Price Index over time"></svg>
+  <div class="small" style="margin-top:6px">OCR AI Price Index, equal-weighted geometric mean of blended list prices (3 × input + 1 × output) / 4, USD per 1M tokens. Source: providers' official pricing pages, compiled by Off Consensus Research.</div></div>
+</section>
+
+<section>
+  <h2>By tier</h2>
+  <div class="stats" id="tiers"></div>
+</section>
+
+<section id="models">
+  <h2>This week's basket</h2>
+  <div class="panel scroll"><table id="tbl"><thead><tr>
+    <th data-k="model">Model</th><th data-k="provider">Provider</th><th data-k="tier">Tier</th>
+    <th class="n" data-k="input">Input $/1M</th><th class="n" data-k="output">Output $/1M</th><th class="n" data-k="blended">Blended $/1M</th><th>Source</th>
+  </tr></thead><tbody></tbody></table></div>
+  <p class="small">Click a column to sort. Prices are standard list prices for text input and output, without batch, caching or volume discounts, as published by each provider on the index date.</p>
+</section>
+
+<section class="cta">
+  <div class="kicker">Off Consensus Weekly</div>
+  <h2 style="margin-top:8px">Get the index and the week in markets, in plain words</h2>
+  <p class="lead" style="font-size:16px">Every Sunday: one clear chart, the key numbers with sources, the AI economy, and a short tech watch. Education only, never tips.</p>
+  <a class="btn" href="https://offconsensusresearch.com/pages/newsletter-and-research#signup">Join the newsletter</a>
+  <a class="btn alt" href="https://offconsensusresearch.com/pages/free-guides">Free guides</a>
+</section>
+
+<section id="method">
+  <h2>Methodology</h2>
+  <div class="grid2">
+  <div>
+    <p><b>Basket.</b> Leading text models from the major providers, in three tiers: <i>Fast</i> (low-cost, high-volume), <i>Mid</i> (balanced) and <i>Frontier</i> (most capable). Changes to the basket are listed in the change log with their date.</p>
+    <p><b>Prices.</b> The standard pay-as-you-go list price per 1 million tokens for input and output, taken by hand from each provider's official pricing page on the index date. No batch, caching, priority or volume discounts. Where a provider shows a temporary introductory price, we use the price in force on the index date and note it.</p>
+  </div>
+  <div>
+    <p><b>Blended price.</b> (3 × input + 1 × output) / 4, a common 3:1 mix of input to output tokens.</p>
+    <p><b>Index.</b> The equal-weighted geometric mean of the blended prices in the basket, so that no single expensive or cheap model dominates. The week-on-week change compares only models listed in both weeks.</p>
+    <p><b>Schedule.</b> Updated weekly, normally on Saturday. Errors are corrected openly in the change log.</p>
+  </div></div>
+  <p class="small">Model and company names belong to their owners and are used only to identify the products priced. Off Consensus Research has no affiliation with, and receives no payment from, any provider listed.</p>
+</section>
+
+<section id="use">
+  <h2>Use the data</h2>
+  <div class="grid2">
+  <div>
+    <p>The index and the basket data are free to use, including commercially, under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. Please credit and link us:</p>
+    <pre id="cite">Source: OCR AI Price Index, Off Consensus Research (data.offconsensusresearch.com/ai-price-index)</pre>
+    <p><a class="btn alt" href="data.json" download>Download JSON</a><a class="btn alt" href="data.csv" download>Download CSV</a></p>
+  </div>
+  <div>
+    <p><b>Embed the live widget</b> on your site or blog:</p>
+    <pre>&lt;iframe src="https://data.offconsensusresearch.com/ai-price-index/embed.html" width="360" height="200" style="border:0" title="OCR AI Price Index"&gt;&lt;/iframe&gt;</pre>
+    <p class="small">Journalists and researchers: questions about the method or the data go to support@offconsensusresearch.com.</p>
+  </div></div>
+</section>
+
+<section>
+  <h2>Change log</h2>
+  <div class="panel"><ul id="log" class="small"></ul></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p><b>Important.</b> The OCR AI Price Index is general information about the published prices of AI services. It is not investment advice, not a recommendation about any company or financial instrument, and not a quote for any service: check current prices with each provider. Data provided as is, without warranty.</p>
+  <p>© 2026 OFF CONSENSUS RESEARCH S.R.L. Index data licensed under CC BY 4.0. Site design and text all rights reserved. · <a href="https://offconsensusresearch.com/pages/privacy-policy">Privacy Notice</a> · <a href="https://offconsensusresearch.com/pages/legal-notice">Legal notice</a></p>
+</div></footer>
+
+<script>
+const fmt=(x,d=2)=>Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=x=>(x>0?'+':x<0?'−':'±')+fmt(Math.abs(x),1)+'%';
+const gm=a=>Math.exp(a.reduce((s,m)=>s+Math.log(m.blended),0)/a.length);
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  if(d.demo) document.getElementById('demo').style.display='block';
+  const W=d.weeks, last=W[W.length-1], prev=W.length>1?W[W.length-2]:null;
+  document.getElementById('sIndex').textContent='$'+fmt(last.index,2);
+  document.getElementById('sDate').textContent='Week of '+last.date;
+  if(prev){const pm={};prev.models.forEach(m=>pm[m.provider+'|'+m.model]=m);
+    const both=last.models.filter(m=>pm[m.provider+'|'+m.model]);
+    if(both.length){const c=(gm(both)/gm(both.map(m=>pm[m.provider+'|'+m.model]))-1)*100;
+      const e=document.getElementById('sWow');e.textContent=pct(c);e.className='v '+(c>0?'up':c<0?'down':'');}}
+  const first=W[0], all=(last.index/first.index-1)*100;
+  const ea=document.getElementById('sAll');ea.textContent=pct(all);ea.className='v '+(all>0?'up':all<0?'down':'');
+  document.getElementById('sFirst').textContent='since '+first.date+' (basket may differ)';
+  const prov=new Set(last.models.map(m=>m.provider));
+  document.getElementById('sCount').textContent=last.models.length+' · '+prov.size;
+  // tiers
+  const tiers={};last.models.forEach(m=>(tiers[m.tier]=tiers[m.tier]||[]).push(m));
+  document.getElementById('tiers').innerHTML=['Fast','Mid','Frontier'].filter(t=>tiers[t]).map(t=>
+    `<div class="stat"><div class="l">${t}</div><div class="v">$${fmt(gm(tiers[t]),2)}</div><div class="s">${tiers[t].length} model${tiers[t].length>1?'s':''}, blended per 1M tokens</div></div>`).join('');
+  // table
+  let rows=last.models.slice(), key='blended', asc=true;
+  const tb=document.querySelector('#tbl tbody');
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const draw=()=>{rows.sort((a,b)=>{const x=a[key],y=b[key];return (typeof x==='number'?x-y:String(x).localeCompare(String(y)))*(asc?1:-1)});
+    tb.innerHTML=rows.map(m=>`<tr><td>${esc(m.model)}</td><td>${esc(m.provider)}</td><td><span class="tier">${esc(m.tier)}</span></td><td class="n">${fmt(m.input,2)}</td><td class="n">${fmt(m.output,2)}</td><td class="n"><b>${fmt(m.blended,3)}</b></td><td><a href="${esc(m.source)}" rel="nofollow noopener" target="_blank">pricing page</a></td></tr>`).join('');};
+  document.querySelectorAll('#tbl th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;asc=(key===k)?!asc:true;key=k;draw();});
+  draw();
+  // chart
+  const svg=document.getElementById('chart'),w=1000,h=380,p={l:60,r:20,t:20,b:40};
+  const vals=W.map(x=>x.index),min=Math.min(...vals)*0.92,max=Math.max(...vals)*1.06;
+  const X=i=>p.l+(W.length===1?0.5:i/(W.length-1))*(w-p.l-p.r), Y=v=>p.t+(1-(v-min)/(max-min))*(h-p.t-p.b);
+  let g='';for(let k=0;k<=4;k++){const v=min+(max-min)*k/4,y=Y(v);g+=`<line x1="${p.l}" x2="${w-p.r}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.08)"/><text x="${p.l-8}" y="${y+4}" fill="#93A1BC" font-size="12" text-anchor="end">$${fmt(v,2)}</text>`;}
+  const step=Math.max(1,Math.ceil(W.length/8));W.forEach((x,i)=>{if(i%step===0||i===W.length-1)g+=`<text x="${X(i)}" y="${h-12}" fill="#93A1BC" font-size="12" text-anchor="middle">${x.date.slice(5)}</text>`;});
+  const path=W.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(x.index).toFixed(1)).join(' ');
+  const area=path+` L${X(W.length-1)},${h-p.b} L${X(0)},${h-p.b} Z`;
+  svg.innerHTML=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6A64B" stop-opacity=".35"/><stop offset="1" stop-color="#D6A64B" stop-opacity="0"/></linearGradient></defs>${g}<path d="${area}" fill="url(#ga)"/><path d="${path}" fill="none" stroke="#D6A64B" stroke-width="3"/>`+
+    W.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.index)}" r="4" fill="#E8C27A"><title>${x.date}: $${fmt(x.index,3)}</title></circle>`).join('');
+  // log
+  const log=document.getElementById('log');const items=(d.changelog||[]).slice().reverse();
+  log.innerHTML=items.length?items.map(c=>`<li><b>${esc(c.date)}</b> ${esc(c.text)}</li>`).join(''):'<li>No basket changes yet.</li>';
+}).catch(()=>{document.getElementById('sIndex').textContent='n/a';});
+</script>
+</body>
+</html>

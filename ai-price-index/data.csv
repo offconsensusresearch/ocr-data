@@ -1,0 +1,16 @@
+week,index_usd_per_1m,provider,model,tier,input_usd_per_1m,output_usd_per_1m,blended_usd_per_1m,source
+2026-11-07,3.5966,Anthropic,Claude Fable 5.2,Frontier,8.64,43.2,17.28,https://example.com/official-pricing
+2026-11-07,3.5966,Anthropic,Claude Opus 5.5,Frontier,4.32,21.6,8.64,https://example.com/official-pricing
+2026-11-07,3.5966,Anthropic,Claude Sonnet 5.5,Mid,2.16,10.8,4.32,https://example.com/official-pricing
+2026-11-07,3.5966,Anthropic,Claude Haiku 5.5,Fast,0.108,0.54,0.216,https://example.com/official-pricing
+2026-11-07,3.5966,Google,Gemini 4 Carbon,Frontier,2.16,10.8,4.32,https://example.com/official-pricing
+2026-11-14,3.4301,Anthropic,Claude Fable 5.2,Frontier,8.24,41.2,16.48,https://example.com/official-pricing
+2026-11-14,3.4301,Anthropic,Claude Opus 5.5,Frontier,4.12,20.6,8.24,https://example.com/official-pricing
+2026-11-14,3.4301,Anthropic,Claude Sonnet 5.5,Mid,2.06,10.3,4.12,https://example.com/official-pricing
+2026-11-14,3.4301,Anthropic,Claude Haiku 5.5,Fast,0.103,0.515,0.206,https://example.com/official-pricing
+2026-11-14,3.4301,Google,Gemini 4 Carbon,Frontier,2.06,10.3,4.12,https://example.com/official-pricing
+2026-11-21,3.3302,Anthropic,Claude Fable 5.2,Frontier,8.0,40.0,16.0,https://example.com/official-pricing
+2026-11-21,3.3302,Anthropic,Claude Opus 5.5,Frontier,4.0,20.0,8.0,https://example.com/official-pricing
+2026-11-21,3.3302,Anthropic,Claude Sonnet 5.5,Mid,2.0,10.0,4.0,https://example.com/official-pricing
+2026-11-21,3.3302,Anthropic,Claude Haiku 5.5,Fast,0.1,0.5,0.2,https://example.com/official-pricing
+2026-11-21,3.3302,Google,Gemini 4 Carbon,Frontier,2.0,10.0,4.0,https://example.com/official-pricing

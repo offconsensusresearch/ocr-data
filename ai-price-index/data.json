@@ -1,0 +1,168 @@
+{
+ "name": "OCR AI Price Index",
+ "publisher": "Off Consensus Research (OFF CONSENSUS RESEARCH S.R.L.)",
+ "demo": true,
+ "updated": "2026-11-21",
+ "unit": "USD per 1M tokens",
+ "method": "Equal-weighted geometric mean of blended list prices; blended = (3 x input + 1 x output) / 4",
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "weeks": [
+  {
+   "date": "2026-11-07",
+   "index": 3.5966,
+   "n": 5,
+   "models": [
+    {
+     "provider": "Anthropic",
+     "model": "Claude Fable 5.2",
+     "tier": "Frontier",
+     "input": 8.64,
+     "output": 43.2,
+     "blended": 17.28,
+     "source": "https://example.com/official-pricing"
+    },
+    {
+     "provider": "Anthropic",
+     "model": "Claude Opus 5.5",
+     "tier": "Frontier",
+     "input": 4.32,
+     "output": 21.6,
+     "blended": 8.64,
+     "source": "https://example.com/official-pricing"
+    },
+    {
+     "provider": "Anthropic",
+     "model": "Claude Sonnet 5.5",
+     "tier": "Mid",
+     "input": 2.16,
+     "output": 10.8,
+     "blended": 4.32,
+     "source": "https://example.com/official-pricing"
+    },
+    {
+     "provider": "Anthropic",
+     "model": "Claude Haiku 5.5",
+     "tier": "Fast",
+     "input": 0.108,
+     "output": 0.54,
+     "blended": 0.216,
+     "source": "https://example.com/official-pricing"
+    },
+    {
+     "provider": "Google",
+     "model": "Gemini 4 Carbon",
+     "tier": "Frontier",
+     "input": 2.16,
+     "output": 10.8,
+     "blended": 4.32,
+     "source": "https://example.com/official-pricing"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-14",
+   "index": 3.4301,
+   "n": 5,
+   "models": [
+    {
+     "provider": "Anthropic",
+     "model": "Claude Fable 5.2",
+     "tier": "Frontier",
+     "input": 8.24,
+     "output": 41.2,
+     "blended": 16.48,
+     "source": "https://example.com/official-pricing"
+    },
+    {
+     "provider": "Anthropic",
+     "model": "Claude Opus 5.5",
+     "tier": "Frontier",
+     "input": 4.12,
+     "output": 20.6,
+     "blended": 8.24,
+     "source": "https://example.com/official-pricing"
+    },
+    {
+     "provider": "Anthropic",
+     "model": "Claude Sonnet 5.5",
+     "tier": "Mid",
+     "input": 2.06,
+     "output": 10.3,
+     "blended": 4.12,
+     "source": "https://example.com/official-pricing"
+    },
+    {
+     "provider": "Anthropic",
+     "model": "Claude Haiku 5.5",
+     "tier": "Fast",
+     "input": 0.103,
+     "output": 0.515,
+     "blended": 0.206,
+     "source": "https://example.com/official-pricing"
+    },
+    {
+     "provider": "Google",
+     "model": "Gemini 4 Carbon",
+     "tier": "Frontier",
+     "input": 2.06,
+     "output": 10.3,
+     "blended": 4.12,
+     "source": "https://example.com/official-pricing"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-21",
+   "index": 3.3302,
+   "n": 5,
+   "models": [
+    {
+     "provider": "Anthropic",
+     "model": "Claude Fable 5.2",
+     "tier": "Frontier",
+     "input": 8.0,
+     "output": 40.0,
+     "blended": 16.0,
+     "source": "https://example.com/official-pricing"
+    },
+    {
+     "provider": "Anthropic",
+     "model": "Claude Opus 5.5",
+     "tier": "Frontier",
+     "input": 4.0,
+     "output": 20.0,
+     "blended": 8.0,
+     "source": "https://example.com/official-pricing"
+    },
+    {
+     "provider": "Anthropic",
+     "model": "Claude Sonnet 5.5",
+     "tier": "Mid",
+     "input": 2.0,
+     "output": 10.0,
+     "blended": 4.0,
+     "source": "https://example.com/official-pricing"
+    },
+    {
+     "provider": "Anthropic",
+     "model": "Claude Haiku 5.5",
+     "tier": "Fast",
+     "input": 0.1,
+     "output": 0.5,
+     "blended": 0.2,
+     "source": "https://example.com/official-pricing"
+    },
+    {
+     "provider": "Google",
+     "model": "Gemini 4 Carbon",
+     "tier": "Frontier",
+     "input": 2.0,
+     "output": 10.0,
+     "blended": 4.0,
+     "source": "https://example.com/official-pricing"
+    }
+   ]
+  }
+ ]
+}
